@@ -10,7 +10,7 @@ const A={
 };
 const S=window.__SPEC||{}; const out={};
 // open "Основні" accordion if collapsed
-if(!A.rows().length){ const acc=[...A.sec().querySelectorAll('*')].find(e=>e.childElementCount===0&&e.textContent.trim()==='Основні'); if(acc){ acc.click(); await W(800);} }
+if(!A.rows().length){ const acc=[...document.querySelectorAll('.b-accordion__header')].find(e=>e.textContent.trim()==='Основні'); if(acc){ acc.click(); await W(800);} }
 for(const [l,v] of Object.entries(S.pick||{})) out[l]=await A.pick(l,v);
 for(const [l,v] of Object.entries(S.num||{})) out[l]=A.num(l,v);
 for(const [l,v] of Object.entries(S.multi||{})) out[l]=await A.multi(l,v);
