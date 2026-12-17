@@ -1,7 +1,7 @@
 // Usage: window.__SPEC={pick:{label:value}, num:{label:value}, multi:{label:[values]}}; then run this.
 const W=ms=>new Promise(z=>setTimeout(z,ms));
 const A={
- sec(){const h=[...document.querySelectorAll('*')].find(e=>e.childElementCount===0&&e.textContent.trim()==='Характеристики категорії'); let s=h; for(let i=0;i<10;i++){ s=s.parentElement; if(s.querySelector('.b-product-edit__table-row')) break;} return s;},
+ sec(){const h0=0; const h=[...document.querySelectorAll('*')].find(e=>e.childElementCount===0&&e.textContent.trim()==='Характеристики категорії'); let s=h; for(let i=0;i<10;i++){ s=s.parentElement; if(s.querySelector('.b-product-edit__table-row')) break;} return s;},
  rows(){return [...this.sec().querySelectorAll('.b-product-edit__table-row')].map(r=>({label:r.innerText.split('\n')[0].replace(/\t/g,'').trim(),row:r,dd:r.querySelector('.b-drop-down'),inp:r.querySelector('input[placeholder="Вкажіть число"]'),plus:r.querySelector('button')}));},
  row(l){return this.rows().find(x=>x.label===l);},
  async pick(l,t){const r=this.row(l); if(!r) return 'NOROW'; r.dd.firstElementChild.click(); await W(500); const li=[...r.row.querySelectorAll('li.b-drop-down__list-item')].find(x=>x.innerText.trim()===t); if(!li){document.body.click(); await W(200); return 'NO '+t;} li.click(); await W(400); return 'ok';},
@@ -10,7 +10,7 @@ const A={
 };
 const S=window.__SPEC||{}; const out={};
 // open "Основні" accordion if collapsed
-const acc=[...document.querySelectorAll('*')].find(e=>e.childElementCount===0&&e.textContent.trim()==='Основні'); if(acc && !A.rows().length){ acc.click(); await W(600);}
+if(!A.rows().length){ const acc=[...A.sec().querySelectorAll('*')].find(e=>e.childElementCount===0&&e.textContent.trim()==='Основні'); if(acc){ acc.click(); await W(800);} }
 for(const [l,v] of Object.entries(S.pick||{})) out[l]=await A.pick(l,v);
 for(const [l,v] of Object.entries(S.num||{})) out[l]=A.num(l,v);
 for(const [l,v] of Object.entries(S.multi||{})) out[l]=await A.multi(l,v);
