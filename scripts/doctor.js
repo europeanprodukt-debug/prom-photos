@@ -15,5 +15,4 @@ for(const id of Object.keys(CKEDITOR.instances)){
 }
 await new Promise(r=>setTimeout(r,1500));
 [...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Зберегти зміни').click(); await new Promise(r=>setTimeout(r,4000));
-[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Зберегти зміни').click(); await new Promise(r=>setTimeout(r,4000));
 window.__res={out, saved:document.body.innerText.includes('успішно')};
